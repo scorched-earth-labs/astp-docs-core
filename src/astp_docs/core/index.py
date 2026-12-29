@@ -19,7 +19,10 @@ def normalize_governance_id(raw: str) -> str | None:
 
 
 def normalize_vector_id(raw: str) -> str | None:
-    m = re.match(r"\s*([A-Za-z]{2,5})\s*-?\s*(\d{1,3})\s*$", raw)
+    # A family with a digit in it needs the hyphen: "L3-1" is L3-001, while
+    # without one there is no telling where the family ends.
+    m = (re.match(r"\s*([A-Za-z][A-Za-z0-9]{1,4})\s*-\s*(\d{1,3})\s*$", raw)
+         or re.match(r"\s*([A-Za-z]{2,5})\s*(\d{1,3})\s*$", raw))
     if not m:
         return None
     return f"{m.group(1).upper()}-{int(m.group(2)):03d}"
@@ -30,7 +33,7 @@ def normalize_section_id(raw: str) -> str:
 
 
 def vector_family(vector_id: str) -> str | None:
-    m = re.match(r"([A-Z]{2,5})-\d{3}$", vector_id)
+    m = re.match(r"([A-Z][A-Z0-9]{1,4})-\d{3}$", vector_id)
     return m.group(1) if m else None
 
 

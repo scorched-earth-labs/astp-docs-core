@@ -98,3 +98,17 @@ def test_exact_lookup_returns_the_normative_document_first():
     rr = Retriever(DocIndex(chunk_corpus([changelog, spec])), corpus_name="mini")
     res = rr.get_governance_rule("G-2")
     assert [x.chunk.doc_id for x in res] == ["SPEC", "CHANGELOG"]
+
+
+def test_vector_families_with_a_digit_resolve():
+    """L3-001 and G41-001 were never indexed: the family pattern was letters only."""
+    from astp_docs.core import DocIndex, Document, Retriever, chunk_corpus
+    text = ("# Conf\n\n## 2. Vectors\n\n**L3-001** — spine isolation\n\n**L3-010** — one writer\n\n"
+            "**G41-001** — posture required\n\n**ER-003** — ledger of an erasure\n\n**ER3-001** — six-field root\n")
+    rr = Retriever(DocIndex(chunk_corpus([Document(doc_id="CONFORMANCE-X", path="CONFORMANCE-X.md", text=text)])), corpus_name="mini")
+    ids = lambda q: [x.chunk.primary.id for x in rr.get_conformance_vectors(q)]
+    assert ids("L3-001") == ids("l3-1") == ["L3-001"] and ids("G41-001") == ["G41-001"]
+    assert ids("L3") == ["L3-001", "L3-010"] and ids("G41") == ["G41-001"]
+    assert ids("ER-003") == ["ER-003"] and ids("ER3") == ids("ER3-001") == ["ER3-001"]   # a family that exists wins
+    assert ids("ER003") == ["ER-003"]
+    assert toolkit.anchored_search(rr, "what does L3-010 say?", k=1)[0].chunk.primary.id == "L3-010"

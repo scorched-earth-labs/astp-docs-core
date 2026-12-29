@@ -29,8 +29,9 @@ _GOV_HEADING_RE = re.compile(
 _SECTION_NUM_RE = re.compile(r"^(\d+(?:\.\d+)*)\.?\s+(.*)$")
 
 # A conformance-vector marker at the start of a body line: "**WF-001** — desc".
+# A family may hold digits after its first letter ("L3-001", "G41-001").
 _VECTOR_RE = re.compile(
-    r"^\*\*([A-Z]{2,5}-\d{3})\*\*\s*(?:[—–-]\s*)?(.*)$"
+    r"^\*\*([A-Z][A-Z0-9]{1,4}-\d{3})\*\*\s*(?:[—–-]\s*)?(.*)$"
 )
 
 # An inline governance-rule definition. G-19 onward (G-43 as of SPEC 6.0.0) are written four ways, none

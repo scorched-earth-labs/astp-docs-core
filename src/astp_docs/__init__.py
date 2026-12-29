@@ -6,4 +6,4 @@ open and enterprise documentation servers are separate packages built on top of
 this one; each binds the core to its own corpus and exposes it over a transport
 (MCP, HTTP). Nothing here knows about a specific corpus or transport.
 """
-__version__ = "0.2.0"
+__version__ = "0.2.1"

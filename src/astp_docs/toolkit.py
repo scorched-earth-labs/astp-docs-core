@@ -15,7 +15,7 @@ from .core.retriever import Retriever
 
 # Anchors a human types into a question: "G-2", "WF-001", "§5.2", "section 5.2".
 _GOV_IN_QUERY_RE = re.compile(r"\bG-(\d{1,3})\b", re.IGNORECASE)
-_VECTOR_IN_QUERY_RE = re.compile(r"\b([A-Z]{2,5}-\d{3})\b", re.IGNORECASE)
+_VECTOR_IN_QUERY_RE = re.compile(r"\b([A-Z][A-Z0-9]{1,4}-\d{3})\b", re.IGNORECASE)
 _SECTION_IN_QUERY_RE = re.compile(
     r"(?:§\s*|\bsections?\s+|\bsec\.?\s+)(\d+(?:\.\d+)*)\b", re.IGNORECASE
 )
