@@ -1,6 +1,6 @@
 [project]
 name = "astp-docs"
-version = "0.2.0"
+version = "0.2.1"
 description = "Retrieval core for ASTP documentation servers — structure-aware chunker, exact-lookup index, pluggable vector search, and shared tool logic"
 readme = "README.md"
 license = "Apache-2.0"

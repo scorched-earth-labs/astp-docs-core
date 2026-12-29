@@ -34,11 +34,9 @@ class Retriever:
 
     def get_conformance_vectors(self, id_or_family: str) -> list[Result]:
         """Accepts a single vector id ("WF-004") or a family prefix ("WF")."""
-        exact = self.index.conformance_vector(id_or_family)
-        if exact:
-            return _results(exact)
-        fam = id_or_family.strip().upper()
-        return _results(self.index.conformance_family(fam))
+        # A family that exists wins: "ER3" is the ER3 family, not ER-003.
+        family = self.index.conformance_family(id_or_family.strip())
+        return _results(family or self.index.conformance_vector(id_or_family))
 
     def get_section(self, section_id: str, doc: str | None = None) -> list[Result]:
         """Look up a numbered section. Section numbers are per-document; pass
